@@ -3,10 +3,15 @@ const app = express();
 app.use(express.json());
 let usuarios = [];
 app.get("/usuarios", (req, res) => {
+    res.json({
+    ms:"respondido!"
+  })
   res.status(200).json(usuarios);
+  
 });
 app.post("/usuarios", (req, res) => {
   console.log(req.body);
+  
   usuarios.push(req.body);
   res.status(201).json({
     mensagem: "Cliente cadastrado",
